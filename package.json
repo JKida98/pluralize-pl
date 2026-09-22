@@ -29,6 +29,14 @@
     "grammar",
     "odmiana"
   ],
-  "author": "",
-  "license": "MIT"
+  "author": "Jakub Kida <jakubkida2308@gmail.com> (https://github.com/JKida98)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JKida98/pluralize-pl.git"
+  },
+  "homepage": "https://github.com/JKida98/pluralize-pl#readme",
+  "bugs": {
+    "url": "https://github.com/JKida98/pluralize-pl/issues"
+  }
 }
