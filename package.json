@@ -15,7 +15,10 @@
     "src"
   ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "build:types": "tsc",
+    "check:types": "tsc && git diff --exit-code src/index.d.ts",
+    "prepublishOnly": "npm test && npm run check:types"
   },
   "engines": {
     "node": ">=20"
@@ -38,5 +41,8 @@
   "homepage": "https://github.com/JKida98/pluralize-pl#readme",
   "bugs": {
     "url": "https://github.com/JKida98/pluralize-pl/issues"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
   }
 }

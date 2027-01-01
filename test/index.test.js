@@ -46,6 +46,13 @@ test('plural: negative numbers follow the same rule as positive', () => {
   assert.equal(plural(-12, ...FORMS), 'plików');
 });
 
+test('plural: matches Intl.PluralRules for every integer from -10000 to 10000', () => {
+  const rules = new Intl.PluralRules('pl');
+  for (let n = -10000; n <= 10000; n++) {
+    assert.equal(plural(n, 'one', 'few', 'many'), rules.select(n), `n = ${n}`);
+  }
+});
+
 test('plural: throws TypeError for fractions', () => {
   assert.throws(() => plural(2.5, ...FORMS), TypeError);
   assert.throws(() => plural(-1.5, ...FORMS), TypeError);
