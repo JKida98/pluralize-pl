@@ -31,5 +31,5 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      # Fails if src/index.d.ts is out of date; run `npm run build:types` to fix.
+      # Fails if types/ is out of date; run `npm run build:types` to fix.
       - run: npm run check:types

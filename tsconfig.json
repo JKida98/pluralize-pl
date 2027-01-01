@@ -1,5 +1,5 @@
 {
-  "files": ["src/index.js"],
+  "files": ["src/index.js", "src/words.js"],
   "compilerOptions": {
     "allowJs": true,
     "checkJs": true,
@@ -10,6 +10,6 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "rootDir": "src",
-    "outDir": "src"
+    "outDir": "types"
   }
 }
