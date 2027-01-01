@@ -1,6 +1,6 @@
 {
   "name": "pluralize-pl",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Pick the correct Polish plural form of a word based on a count.",
   "type": "module",
   "main": "src/index.js",
