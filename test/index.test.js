@@ -32,7 +32,7 @@ test('plural: "few" for 22, 23, 24 but "many" for 25', () => {
   assert.equal(plural(25, ...FORMS), 'plików');
 });
 
-test('plural: "many" for 102, "few" for 112-114 exception, "many" for 113', () => {
+test('plural: "few" for 102 but "many" for 112-114', () => {
   assert.equal(plural(102, ...FORMS), 'pliki');
   assert.equal(plural(112, ...FORMS), 'plików');
   assert.equal(plural(113, ...FORMS), 'plików');
@@ -60,6 +60,39 @@ test('plural: throws TypeError for non-numbers', () => {
   assert.throws(() => plural({}, ...FORMS), TypeError);
 });
 
+test('plural: reports the received type for any non-number', () => {
+  const circular = {};
+  circular.self = circular;
+
+  const cases = [
+    ['5', 'Expected a number, received string: "5"'],
+    [null, 'Expected a number, received null'],
+    [undefined, 'Expected a number, received undefined'],
+    [5n, 'Expected a number, received bigint'],
+    [Symbol('x'), 'Expected a number, received symbol'],
+    [circular, 'Expected a number, received object'],
+  ];
+  for (const [value, message] of cases) {
+    assert.throws(() => plural(value, ...FORMS), { name: 'TypeError', message });
+  }
+});
+
+test('plural: throws TypeError for missing or non-string forms, whatever the count', () => {
+  const message = 'Expected the "many" form to be a string, received undefined';
+  for (const n of [1, 2, 5]) {
+    assert.throws(() => plural(n, 'plik', 'pliki'), { name: 'TypeError', message });
+    assert.throws(() => pluralize(n, 'plik', 'pliki'), { name: 'TypeError', message });
+  }
+  assert.throws(() => plural(5, null, 'pliki', 'plików'), {
+    name: 'TypeError',
+    message: 'Expected the "one" form to be a string, received null',
+  });
+  assert.throws(() => plural(5, 'plik', 3, 'plików'), {
+    name: 'TypeError',
+    message: 'Expected the "few" form to be a string, received number',
+  });
+});
+
 test('pluralize: formats the count with the correct form', () => {
   assert.equal(pluralize(1, ...FORMS), '1 plik');
   assert.equal(pluralize(2, ...FORMS), '2 pliki');
@@ -85,4 +118,11 @@ test('createPlural: returned function throws TypeError for invalid input', () =>
   const files = createPlural(...FORMS);
   assert.throws(() => files(2.5), TypeError);
   assert.throws(() => files('5'), TypeError);
+});
+
+test('createPlural: throws TypeError for missing forms before the returned function is called', () => {
+  assert.throws(() => createPlural('plik', 'pliki'), {
+    name: 'TypeError',
+    message: 'Expected the "many" form to be a string, received undefined',
+  });
 });

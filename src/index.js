@@ -1,4 +1,20 @@
 /**
+ * Describes a rejected value for an error message. Never throws, whatever the value.
+ *
+ * @param {unknown} value - The value to describe.
+ * @returns {string} The value's type, plus its content for strings.
+ */
+function describe(value) {
+  if (value === null) {
+    return 'null';
+  }
+  if (typeof value === 'string') {
+    return `string: ${JSON.stringify(value)}`;
+  }
+  return typeof value;
+}
+
+/**
  * Validates that a value is usable as a Polish plural count.
  *
  * Only finite integers are supported. Fractional values are rejected
@@ -10,9 +26,7 @@
  */
 function assertValidCount(n) {
   if (typeof n !== 'number') {
-    throw new TypeError(
-      `Expected a number, received ${typeof n}: ${JSON.stringify(n)}`
-    );
+    throw new TypeError(`Expected a number, received ${describe(n)}`);
   }
   if (Number.isNaN(n) || !Number.isFinite(n)) {
     throw new TypeError(`Expected a finite number, received ${n}`);
@@ -21,6 +35,24 @@ function assertValidCount(n) {
     throw new TypeError(
       `Expected an integer, received ${n}. Fractional counts require a fourth Polish form ("2,5 pliku") which this library does not support.`
     );
+  }
+}
+
+/**
+ * Validates that all three word forms were provided.
+ *
+ * @param {unknown} one - The "one" form.
+ * @param {unknown} few - The "few" form.
+ * @param {unknown} many - The "many" form.
+ * @throws {TypeError} If any form is not a string.
+ */
+function assertValidForms(one, few, many) {
+  for (const [name, form] of Object.entries({ one, few, many })) {
+    if (typeof form !== 'string') {
+      throw new TypeError(
+        `Expected the "${name}" form to be a string, received ${describe(form)}`
+      );
+    }
   }
 }
 
@@ -39,7 +71,7 @@ function assertValidCount(n) {
  * @param {string} few - The form used for "few" counts (2, 3, 4, 22, 23, 24, ...).
  * @param {string} many - The form used for "many" counts (0, 5-21, 25, ...).
  * @returns {string} The matching word form.
- * @throws {TypeError} If `n` is not a finite integer.
+ * @throws {TypeError} If `n` is not a finite integer, or any form is not a string.
  * @example
  * plural(1, 'plik', 'pliki', 'plików'); // 'plik'
  * plural(2, 'plik', 'pliki', 'plików'); // 'pliki'
@@ -47,6 +79,7 @@ function assertValidCount(n) {
  */
 export function plural(n, one, few, many) {
   assertValidCount(n);
+  assertValidForms(one, few, many);
 
   const abs = Math.abs(n);
 
@@ -72,7 +105,7 @@ export function plural(n, one, few, many) {
  * @param {string} few - The form used for "few" counts (2, 3, 4, 22, 23, 24, ...).
  * @param {string} many - The form used for "many" counts (0, 5-21, 25, ...).
  * @returns {string} The count followed by the matching word form, e.g. "5 plików".
- * @throws {TypeError} If `n` is not a finite integer.
+ * @throws {TypeError} If `n` is not a finite integer, or any form is not a string.
  * @example
  * pluralize(5, 'plik', 'pliki', 'plików'); // '5 plików'
  */
@@ -87,12 +120,14 @@ export function pluralize(n, one, few, many) {
  * @param {string} few - The form used for "few" counts (2, 3, 4, 22, 23, 24, ...).
  * @param {string} many - The form used for "many" counts (0, 5-21, 25, ...).
  * @returns {(n: number) => string} A function that formats a count with the correct form.
- * @throws {TypeError} If the returned function is called with a value that is not a finite integer.
+ * @throws {TypeError} If any form is not a string. The returned function throws if its count is not a finite integer.
  * @example
  * const files = createPlural('plik', 'pliki', 'plików');
  * files(1); // '1 plik'
  * files(5); // '5 plików'
  */
 export function createPlural(one, few, many) {
+  assertValidForms(one, few, many);
+
   return (n) => pluralize(n, one, few, many);
 }

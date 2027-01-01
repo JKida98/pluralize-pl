@@ -9,7 +9,7 @@
  * @param one - The form used when `n` is exactly 1 or -1.
  * @param few - The form used for "few" counts.
  * @param many - The form used for "many" counts.
- * @throws {TypeError} If `n` is not a finite integer.
+ * @throws {TypeError} If `n` is not a finite integer, or any form is not a string.
  */
 export declare function plural(n: number, one: string, few: string, many: string): string;
 
@@ -20,7 +20,7 @@ export declare function plural(n: number, one: string, few: string, many: string
  * @param one - The form used when `n` is exactly 1 or -1.
  * @param few - The form used for "few" counts.
  * @param many - The form used for "many" counts.
- * @throws {TypeError} If `n` is not a finite integer.
+ * @throws {TypeError} If `n` is not a finite integer, or any form is not a string.
  */
 export declare function pluralize(n: number, one: string, few: string, many: string): string;
 
@@ -30,5 +30,6 @@ export declare function pluralize(n: number, one: string, few: string, many: str
  * @param one - The form used when the count is exactly 1 or -1.
  * @param few - The form used for "few" counts.
  * @param many - The form used for "many" counts.
+ * @throws {TypeError} If any form is not a string. The returned function throws if its count is not a finite integer.
  */
 export declare function createPlural(one: string, few: string, many: string): (n: number) => string;

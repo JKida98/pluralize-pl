@@ -62,6 +62,7 @@ Negative numbers follow the same rule as their positive counterpart (the sign is
 
 - Only finite integers are supported. Fractional counts (e.g. `2.5`) throw a `TypeError`, because Polish requires a fourth grammatical form for fractions (e.g. `"2,5 pliku"`) that this library does not implement.
 - Non-number input (strings, `null`, `NaN`, `Infinity`, etc.) throws a `TypeError`.
+- All three word forms are required. A missing or non-string form throws a `TypeError`; `createPlural` checks this immediately, before the returned function is called.
 
 ## License
 
